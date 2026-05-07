@@ -1,0 +1,17 @@
+# Build directories
+build/
+.cache/
+
+# Pico SDK generated files
+pio/*.pio.h
+
+# VS Code settings
+.vscode/
+cmake-build-*/
+
+# macOS system files
+.DS_Store
+
+# Local task and walkthrough files (Exclude from GitHub)
+Task.md
+walkthrough.md
