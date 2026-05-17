@@ -31,6 +31,7 @@ static uint pio_offset;
 // 再生状態
 static float sine_phase = 0.0f;
 static float volume = AUDIO_VOLUME_DEFAULT;
+static float current_freq = (float)AUDIO_FREQ_HZ;
 static bool playing = false;
 
 // ════════════════════════════════════════════════════════════
@@ -38,10 +39,10 @@ static bool playing = false;
 // ════════════════════════════════════════════════════════════
 
 /**
- * @brief 指定されたバッファに 440Hz サイン波を生成して詰め込む
+ * @brief 指定されたバッファにサイン波を生成して詰め込む
  */
 static void fill_audio_buffer(uint32_t* buffer, int samples) {
-    float phase_inc = 2.0f * (float)M_PI * (float)AUDIO_FREQ_HZ / (float)SAMPLE_RATE;
+    float phase_inc = 2.0f * (float)M_PI * current_freq / (float)SAMPLE_RATE;
     
     for (int i = 0; i < samples; i++) {
         // -32767 〜 32767 の範囲でサイン波を生成
@@ -155,6 +156,15 @@ void audio_i2s_set_volume(float vol) {
 
 float audio_i2s_get_volume(void) {
     return volume;
+}
+
+void audio_i2s_set_freq(float freq) {
+    if (freq < 0.0f) freq = 0.0f;
+    current_freq = freq;
+}
+
+float audio_i2s_get_freq(void) {
+    return current_freq;
 }
 
 bool audio_i2s_is_playing(void) {

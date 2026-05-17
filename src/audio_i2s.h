@@ -72,6 +72,18 @@ void audio_i2s_set_volume(float vol);
 float audio_i2s_get_volume(void);
 
 /**
+ * @brief 再生周波数を設定する。
+ * @param freq 周波数 [Hz]
+ */
+void audio_i2s_set_freq(float freq);
+
+/**
+ * @brief 現在の再生周波数を取得する。
+ * @return 周波数 [Hz]
+ */
+float audio_i2s_get_freq(void);
+
+/**
  * @brief 現在再生中かどうかを返す。
  * @return true = 再生中
  */
